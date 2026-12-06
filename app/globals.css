@@ -1,6 +1,22 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+@font-face {
+  font-family: 'Uber Move';
+  src: url('/fonts/UberMoveMedium.woff') format('woff');
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Uber Move';
+  src: url('/fonts/UberMoveBold.woff') format('woff');
+  font-weight: 600 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 :root {
@@ -118,8 +134,12 @@
 @layer base {
   * {
     @apply border-border outline-ring/50;
+    font-family: 'Uber Move', sans-serif;
   }
   body {
     @apply bg-background text-foreground;
+    background-color: #030d1a;
+    color: #f1f5f9;
+    font-family: 'Uber Move', sans-serif;
   }
 }

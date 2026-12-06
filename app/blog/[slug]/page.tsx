@@ -8,7 +8,6 @@ import { Button } from "@/components/ui/button"
 import Link from "next/link"
 import { database } from "@/lib/firebase/config"
 import { ref, onValue } from "firebase/database"
-import type { Metadata } from 'next'
 
 
 

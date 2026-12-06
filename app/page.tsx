@@ -1,360 +1,261 @@
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
-import { AnimatedHero } from "@/components/animated-hero"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { Shield, Server, Globe, Link, ArrowRight, CheckCircle, Users, Award, Clock, Smartphone, Code, Palette } from "lucide-react"
-import type { Metadata } from 'next'
+import {
+  Shield, Server, Globe, ArrowRight, CheckCircle, Code2,
+  Smartphone, Palette, Terminal, Cpu, Zap, Lock, HeadphonesIcon
+} from "lucide-react"
+import Link from "next/link"
+import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: 'MOJADOO - Professional Digital Solutions Philippines | Cybersecurity, Hosting, Mobile Apps',
-  description: 'Leading digital solutions provider in Philippines. Enterprise cybersecurity, 99.9% uptime web hosting, domain services, mobile app development, web development & graphic design. Serving 500+ clients in Cebu and nationwide.',
-  alternates: {
-    canonical: '/',
-  },
+  title: "MOJADOO - Digital Solutions Provider Philippines",
+  description: "Enterprise cybersecurity, web hosting, domain services, mobile app development, and web development in Philippines.",
+  alternates: { canonical: "/" },
 }
+
+const services = [
+  {
+    icon: Shield,
+    title: "Cybersecurity",
+    desc: "Enterprise-grade threat protection, firewall management, and security audits.",
+    href: "/cybersecurity",
+    color: "from-blue-600 to-blue-800",
+  },
+  {
+    icon: Server,
+    title: "Web Hosting",
+    desc: "99.9% uptime SLA, SSD storage, cPanel/Plesk, cloud & dedicated servers.",
+    href: "/hosting",
+    color: "from-indigo-600 to-indigo-800",
+  },
+  {
+    icon: Globe,
+    title: "Domain Services",
+    desc: "Register, transfer, and manage domains with full DNS control.",
+    href: "/domains",
+    color: "from-violet-600 to-violet-800",
+  },
+  {
+    icon: Smartphone,
+    title: "Mobile App Dev",
+    desc: "iOS & Android apps, cross-platform development, App Store deployment.",
+    href: "/contact",
+    color: "from-sky-600 to-sky-800",
+  },
+  {
+    icon: Code2,
+    title: "Web Development",
+    desc: "Modern responsive websites, e-commerce, CMS integration, SEO-ready.",
+    href: "/contact",
+    color: "from-teal-600 to-teal-800",
+  },
+  {
+    icon: Palette,
+    title: "Graphic Design",
+    desc: "Logo design, brand identity, UI/UX, and marketing materials.",
+    href: "/contact",
+    color: "from-emerald-600 to-emerald-800",
+  },
+]
+
+const stats = [
+  { value: "10+", label: "Years Experience" },
+  { value: "50+", label: "Projects Delivered" },
+  { value: "99.9%", label: "Uptime Guarantee" },
+  { value: "24/7", label: "Expert Support" },
+]
+
+const techStack = [
+  "AWS", "DigitalOcean", "Linux", "pfSense", "Asterisk PBX",
+  "WordPress", "Shopify", "Next.js", "React", "PHP", "MySQL", "Docker",
+]
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-[#030d1a] text-white">
       <Navigation />
 
-      <AnimatedHero 
-        title="" 
-        subtitle="Professional Digital Solutions"
-        description="Comprehensive cybersecurity, reliable hosting, domain management, and curated tech resources for your business success"
-      >
-        <Badge className="bg-white/20 text-white border-white/30 mb-4 text-sm">
-          Professional Tech Solutions
-        </Badge>
-        <div className="flex flex-col sm:flex-row gap-3 justify-center mt-6">
-          <Button className="bg-white hover:bg-gray-100 text-black font-medium px-8 py-3 rounded-lg shadow-lg transform hover:scale-105 transition-all" asChild>
-            <a href="#services">Explore Services</a>
-          </Button>
-          <Button variant="outline" className="border-2 border-white text-black bg-white hover:bg-gray-100 hover:text-black font-medium px-8 py-3 rounded-lg transform hover:scale-105 transition-all" asChild>
-            <a href="/contact">Contact Us</a>
-          </Button>
-        </div>
-      </AnimatedHero>
+      {/* Hero */}
+      <section className="relative overflow-hidden flex items-center">
+        {/* Animated grid bg */}
+        <div
+          className="absolute inset-0 opacity-[0.07]"
+          style={{
+            backgroundImage:
+              "linear-gradient(rgba(255,255,255,1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,1) 1px, transparent 1px)",
+            backgroundSize: "60px 60px",
+          }}
+        />
+        {/* Glow blobs */}
+        <div className="absolute top-[-10%] left-[-5%] w-[500px] h-[500px] bg-blue-700/20 rounded-full blur-[120px]" />
+        <div className="absolute bottom-[-10%] right-[-5%] w-[400px] h-[400px] bg-indigo-700/20 rounded-full blur-[100px]" />
 
-      {/* Stats Section */}
-      <section className="py-12" style={{backgroundColor: '#f8fafc'}}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            <div className="text-center">
-              <div className="text-3xl md:text-4xl font-bold mb-2" style={{color: '#051936'}}>500+</div>
-              <div style={{color: '#0a2a5c'}}>Clients Protected</div>
-            </div>
-            <div className="text-center">
-              <div className="text-3xl md:text-4xl font-bold mb-2" style={{color: '#051936'}}>99.9%</div>
-              <div style={{color: '#0a2a5c'}}>Uptime Guarantee</div>
-            </div>
-            <div className="text-center">
-              <div className="text-3xl md:text-4xl font-bold mb-2" style={{color: '#051936'}}>24/7</div>
-              <div style={{color: '#0a2a5c'}}>Expert Support</div>
-            </div>
-            <div className="text-center">
-              <div className="text-3xl md:text-4xl font-bold mb-2" style={{color: '#051936'}}>10K+</div>
-              <div style={{color: '#0a2a5c'}}>Domains Managed</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Services Section */}
-      <section id="services" className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4" style={{color: '#051936'}}>Complete Digital Solutions</h2>
-            <p className="text-xl max-w-3xl mx-auto" style={{color: '#0a2a5c'}}>
-              From cybersecurity to hosting, we provide everything your business needs to thrive online.
+        <div className="relative max-w-7xl mx-auto px-6 py-14 grid lg:grid-cols-2 gap-12 items-center">
+          <div>
+            <h1 className="text-5xl md:text-6xl lg:text-7xl font-extrabold leading-tight tracking-tight mb-5">
+              Digital
+              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-[#fbbf24] to-orange-400">
+                Solutions
+              </span>
+              That Scale.
+            </h1>
+            <p className="text-lg text-slate-300 leading-relaxed mb-6 max-w-lg">
+              From cybersecurity and cloud infrastructure to mobile apps and web development —
+              full-stack IT expertise for businesses that demand reliability.
             </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-            {/* Cybersecurity Service */}
-            <Card className="group hover:shadow-xl transition-all duration-300">
-              <CardHeader className="text-center pb-4">
-                <div className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 transition-colors" style={{backgroundColor: '#f1f5f9'}}>
-                  <Shield className="h-8 w-8" style={{color: '#051936'}} />
-                </div>
-                <CardTitle style={{color: '#051936'}}>Cybersecurity</CardTitle>
-                <CardDescription>Advanced threat protection and security consulting</CardDescription>
-              </CardHeader>
-              <CardContent className="pt-0">
-                <ul className="space-y-2 mb-6">
-                  <li className="flex items-center text-sm" style={{color: '#0a2a5c'}}>
-                    <CheckCircle className="h-4 w-4 mr-2" style={{color: '#051936'}} />
-                    Threat Assessment
-                  </li>
-                  <li className="flex items-center text-sm" style={{color: '#0a2a5c'}}>
-                    <CheckCircle className="h-4 w-4 mr-2" style={{color: '#051936'}} />
-                    Security Audits
-                  </li>
-                  <li className="flex items-center text-sm" style={{color: '#0a2a5c'}}>
-                    <CheckCircle className="h-4 w-4 mr-2" style={{color: '#051936'}} />
-                    Incident Response
-                  </li>
-                </ul>
-                <Button className="w-full" style={{backgroundColor: '#051936'}} asChild>
-                  <a href="/cybersecurity">Learn More</a>
-                </Button>
-              </CardContent>
-            </Card>
-
-            {/* Hosting Service */}
-            <Card className="group hover:shadow-xl transition-all duration-300">
-              <CardHeader className="text-center pb-4">
-                <div className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 transition-colors" style={{backgroundColor: '#f1f5f9'}}>
-                  <Server className="h-8 w-8" style={{color: '#051936'}} />
-                </div>
-                <CardTitle style={{color: '#051936'}}>Web Hosting</CardTitle>
-                <CardDescription>Reliable, fast, and secure hosting solutions</CardDescription>
-              </CardHeader>
-              <CardContent className="pt-0">
-                <ul className="space-y-2 mb-6">
-                  <li className="flex items-center text-sm" style={{color: '#0a2a5c'}}>
-                    <CheckCircle className="h-4 w-4 mr-2" style={{color: '#051936'}} />
-                    99.9% Uptime SLA
-                  </li>
-                  <li className="flex items-center text-sm" style={{color: '#0a2a5c'}}>
-                    <CheckCircle className="h-4 w-4 mr-2" style={{color: '#051936'}} />
-                    SSD Storage
-                  </li>
-                  <li className="flex items-center text-sm" style={{color: '#0a2a5c'}}>
-                    <CheckCircle className="h-4 w-4 mr-2" style={{color: '#051936'}} />
-                    24/7 Support
-                  </li>
-                </ul>
-                <Button className="w-full" style={{backgroundColor: '#051936'}} asChild>
-                  <a href="/hosting">View Plans</a>
-                </Button>
-              </CardContent>
-            </Card>
-
-            {/* Domain Service */}
-            <Card className="group hover:shadow-xl transition-all duration-300">
-              <CardHeader className="text-center pb-4">
-                <div className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 transition-colors" style={{backgroundColor: '#f1f5f9'}}>
-                  <Globe className="h-8 w-8" style={{color: '#051936'}} />
-                </div>
-                <CardTitle style={{color: '#051936'}}>Domain Services</CardTitle>
-                <CardDescription>Register, transfer, and manage your domains</CardDescription>
-              </CardHeader>
-              <CardContent className="pt-0">
-                <ul className="space-y-2 mb-6">
-                  <li className="flex items-center text-sm" style={{color: '#0a2a5c'}}>
-                    <CheckCircle className="h-4 w-4 mr-2" style={{color: '#051936'}} />
-                    Domain Search
-                  </li>
-                  <li className="flex items-center text-sm" style={{color: '#0a2a5c'}}>
-                    <CheckCircle className="h-4 w-4 mr-2" style={{color: '#051936'}} />
-                    Easy Transfers
-                  </li>
-                  <li className="flex items-center text-sm" style={{color: '#0a2a5c'}}>
-                    <CheckCircle className="h-4 w-4 mr-2" style={{color: '#051936'}} />
-                    DNS Management
-                  </li>
-                </ul>
-                <Button className="w-full" style={{backgroundColor: '#051936'}} asChild>
-                  <a href="/domains">Search Domains</a>
-                </Button>
-              </CardContent>
-            </Card>
-
-            {/* Useful Links Service */}
-            <Card className="group hover:shadow-xl transition-all duration-300">
-              <CardHeader className="text-center pb-4">
-                <div className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 transition-colors" style={{backgroundColor: '#f1f5f9'}}>
-                  <Link className="h-8 w-8" style={{color: '#051936'}} />
-                </div>
-                <CardTitle style={{color: '#051936'}}>Tech Resources</CardTitle>
-                <CardDescription>Curated collection of useful tech tools and links</CardDescription>
-              </CardHeader>
-              <CardContent className="pt-0">
-                <ul className="space-y-2 mb-6">
-                  <li className="flex items-center text-sm" style={{color: '#0a2a5c'}}>
-                    <CheckCircle className="h-4 w-4 mr-2" style={{color: '#051936'}} />
-                    Security Tools
-                  </li>
-                  <li className="flex items-center text-sm" style={{color: '#0a2a5c'}}>
-                    <CheckCircle className="h-4 w-4 mr-2" style={{color: '#051936'}} />
-                    Dev Resources
-                  </li>
-                  <li className="flex items-center text-sm" style={{color: '#0a2a5c'}}>
-                    <CheckCircle className="h-4 w-4 mr-2" style={{color: '#051936'}} />
-                    Industry News
-                  </li>
-                </ul>
-                <Button className="w-full" style={{backgroundColor: '#051936'}} asChild>
-                  <a href="/links">Browse Resources</a>
-                </Button>
-              </CardContent>
-            </Card>
-
-            {/* Mobile App Development Service */}
-            <Card className="group hover:shadow-xl transition-all duration-300">
-              <CardHeader className="text-center pb-4">
-                <div className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 transition-colors" style={{backgroundColor: '#f1f5f9'}}>
-                  <Smartphone className="h-8 w-8" style={{color: '#051936'}} />
-                </div>
-                <CardTitle style={{color: '#051936'}}>Mobile App Development</CardTitle>
-                <CardDescription>Custom mobile applications for iOS and Android</CardDescription>
-              </CardHeader>
-              <CardContent className="pt-0">
-                <ul className="space-y-2 mb-6">
-                  <li className="flex items-center text-sm" style={{color: '#0a2a5c'}}>
-                    <CheckCircle className="h-4 w-4 mr-2" style={{color: '#051936'}} />
-                    iOS & Android
-                  </li>
-                  <li className="flex items-center text-sm" style={{color: '#0a2a5c'}}>
-                    <CheckCircle className="h-4 w-4 mr-2" style={{color: '#051936'}} />
-                    Cross-Platform
-                  </li>
-                  <li className="flex items-center text-sm" style={{color: '#0a2a5c'}}>
-                    <CheckCircle className="h-4 w-4 mr-2" style={{color: '#051936'}} />
-                    App Store Deploy
-                  </li>
-                </ul>
-                <Button className="w-full" style={{backgroundColor: '#051936'}} asChild>
-                  <a href="/contact">Get Quote</a>
-                </Button>
-              </CardContent>
-            </Card>
-
-            {/* Web Development Service */}
-            <Card className="group hover:shadow-xl transition-all duration-300">
-              <CardHeader className="text-center pb-4">
-                <div className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 transition-colors" style={{backgroundColor: '#f1f5f9'}}>
-                  <Code className="h-8 w-8" style={{color: '#051936'}} />
-                </div>
-                <CardTitle style={{color: '#051936'}}>Web Development</CardTitle>
-                <CardDescription>Modern websites and web applications</CardDescription>
-              </CardHeader>
-              <CardContent className="pt-0">
-                <ul className="space-y-2 mb-6">
-                  <li className="flex items-center text-sm" style={{color: '#0a2a5c'}}>
-                    <CheckCircle className="h-4 w-4 mr-2" style={{color: '#051936'}} />
-                    Responsive Design
-                  </li>
-                  <li className="flex items-center text-sm" style={{color: '#0a2a5c'}}>
-                    <CheckCircle className="h-4 w-4 mr-2" style={{color: '#051936'}} />
-                    E-commerce
-                  </li>
-                  <li className="flex items-center text-sm" style={{color: '#0a2a5c'}}>
-                    <CheckCircle className="h-4 w-4 mr-2" style={{color: '#051936'}} />
-                    CMS Integration
-                  </li>
-                </ul>
-                <Button className="w-full" style={{backgroundColor: '#051936'}} asChild>
-                  <a href="/contact">Get Quote</a>
-                </Button>
-              </CardContent>
-            </Card>
-
-            {/* Graphics Service */}
-            <Card className="group hover:shadow-xl transition-all duration-300">
-              <CardHeader className="text-center pb-4">
-                <div className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 transition-colors" style={{backgroundColor: '#f1f5f9'}}>
-                  <Palette className="h-8 w-8" style={{color: '#051936'}} />
-                </div>
-                <CardTitle style={{color: '#051936'}}>Graphics</CardTitle>
-                <CardDescription>Professional graphic design and branding</CardDescription>
-              </CardHeader>
-              <CardContent className="pt-0">
-                <ul className="space-y-2 mb-6">
-                  <li className="flex items-center text-sm" style={{color: '#0a2a5c'}}>
-                    <CheckCircle className="h-4 w-4 mr-2" style={{color: '#051936'}} />
-                    Logo Design
-                  </li>
-                  <li className="flex items-center text-sm" style={{color: '#0a2a5c'}}>
-                    <CheckCircle className="h-4 w-4 mr-2" style={{color: '#051936'}} />
-                    Brand Identity
-                  </li>
-                  <li className="flex items-center text-sm" style={{color: '#0a2a5c'}}>
-                    <CheckCircle className="h-4 w-4 mr-2" style={{color: '#051936'}} />
-                    Marketing Materials
-                  </li>
-                </ul>
-                <Button className="w-full" style={{backgroundColor: '#051936'}} asChild>
-                  <a href="/contact">Get Quote</a>
-                </Button>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      </section>
-
-      {/* Why Choose Us Section */}
-      <section className="py-20" style={{backgroundColor: '#f8fafc'}}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4" style={{color: '#051936'}}>Why Choose MOJADOO?</h2>
-            <p className="text-xl max-w-3xl mx-auto" style={{color: '#0a2a5c'}}>
-              We combine expertise, reliability, and innovation to deliver exceptional digital solutions.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="text-center">
-              <div className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6" style={{backgroundColor: '#051936'}}>
-                <Users className="h-8 w-8 text-white" />
-              </div>
-              <h3 className="text-xl font-semibold mb-4" style={{color: '#051936'}}>Expert Team</h3>
-              <p style={{color: '#0a2a5c'}}>
-                Our certified professionals bring years of experience in cybersecurity, hosting, and domain management
-                to protect and grow your business.
-              </p>
+            <div className="flex flex-wrap gap-4">
+              <Button size="lg" className="bg-[#fbbf24] hover:bg-yellow-400 text-[#030d1a] font-bold px-8" asChild>
+                <Link href="/contact">Start a Project <ArrowRight className="ml-2 w-4 h-4" /></Link>
+              </Button>
+              <Button size="lg" variant="outline" className="border-white/20 text-white hover:bg-white/10 bg-transparent px-8" asChild>
+                <Link href="/portfolio">View Portfolio</Link>
+              </Button>
             </div>
+          </div>
 
-            <div className="text-center">
-              <div className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6" style={{backgroundColor: '#051936'}}>
-                <Award className="h-8 w-8 text-white" />
+          {/* Tech stack floating card */}
+          <div className="hidden lg:block">
+            <div className="relative bg-white/5 border border-white/10 rounded-2xl p-8 backdrop-blur-sm">
+              <div className="flex items-center gap-2 mb-6">
+                <Terminal className="w-5 h-5 text-[#fbbf24]" />
+                <span className="text-sm font-mono text-slate-300">tech_stack.config</span>
               </div>
-              <h3 className="text-xl font-semibold mb-4" style={{color: '#051936'}}>Proven Results</h3>
-              <p style={{color: '#0a2a5c'}}>
-                With 500+ satisfied clients and 99.9% uptime, we deliver consistent, reliable results that help
-                businesses thrive in the digital landscape.
-              </p>
-            </div>
-
-            <div className="text-center">
-              <div className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6" style={{backgroundColor: '#051936'}}>
-                <Clock className="h-8 w-8 text-white" />
+              <div className="flex flex-wrap gap-2 mb-8">
+                {techStack.map((t) => (
+                  <span key={t} className="bg-white/10 border border-white/10 rounded-md px-3 py-1 text-xs font-mono text-blue-200">
+                    {t}
+                  </span>
+                ))}
               </div>
-              <h3 className="text-xl font-semibold mb-4" style={{color: '#051936'}}>24/7 Support</h3>
-              <p style={{color: '#0a2a5c'}}>
-                Round-the-clock monitoring and support ensure your digital assets are always protected and performing at
-                their best.
-              </p>
+              <div className="space-y-3">
+                {[
+                  { icon: Lock, text: "Enterprise Security Standards" },
+                  { icon: Zap, text: "High-Performance Infrastructure" },
+                  { icon: HeadphonesIcon, text: "24/7 Technical Support" },
+                ].map(({ icon: Icon, text }) => (
+                  <div key={text} className="flex items-center gap-3 text-sm text-slate-300">
+                    <div className="w-7 h-7 rounded-lg bg-[#fbbf24]/10 flex items-center justify-center shrink-0">
+                      <Icon className="w-3.5 h-3.5 text-[#fbbf24]" />
+                    </div>
+                    {text}
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-20 text-white" style={{backgroundColor: '#051936'}}>
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-6">Ready to Secure Your Digital Future?</h2>
-          <p className="text-xl mb-8 max-w-2xl mx-auto" style={{color: '#e2e8f0'}}>
-            Join hundreds of businesses that trust MOJADOO for their cybersecurity, hosting, and domain needs. Get
-            started today.
+      {/* Stats */}
+      <section className="border-y border-white/5 bg-white/[0.02]">
+        <div className="max-w-7xl mx-auto px-6 py-12 grid grid-cols-2 md:grid-cols-4 gap-8">
+          {stats.map(({ value, label }) => (
+            <div key={label} className="text-center">
+              <p className="text-4xl font-extrabold text-[#fbbf24] mb-1">{value}</p>
+              <p className="text-sm text-slate-400">{label}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Services */}
+      <section className="py-24 max-w-7xl mx-auto px-6">
+        <div className="text-center mb-14">
+          <Badge className="bg-[#fbbf24]/10 text-[#fbbf24] border-[#fbbf24]/20 mb-4">Services</Badge>
+          <h2 className="text-4xl font-bold mb-4">Everything Your Business Needs</h2>
+          <p className="text-slate-400 max-w-xl mx-auto">
+            End-to-end digital services from a single trusted provider with 10+ years of hands-on experience.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="bg-yellow-500 hover:bg-yellow-600 text-black font-semibold px-8 py-4" asChild>
-              <a href="/contact">
-                Get Started Now
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </a>
-            </Button>
-            <Button
-              size="lg"
-              variant="outline"
-              className="px-8 py-4 bg-transparent hover:text-white" style={{borderColor: '#0a2a5c', color: '#e2e8f0', '--tw-ring-color': '#0a2a5c'}}
-              asChild
+        </div>
+
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {services.map(({ icon: Icon, title, desc, href, color }) => (
+            <Link
+              key={title}
+              href={href}
+              className="group relative bg-white/[0.03] border border-white/10 rounded-2xl p-6 hover:border-[#fbbf24]/40 hover:bg-white/[0.06] transition-all duration-300"
             >
-              <a href="/contact">Schedule Consultation</a>
+              <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${color} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}>
+                <Icon className="w-6 h-6 text-white" />
+              </div>
+              <h3 className="font-bold text-lg mb-2">{title}</h3>
+              <p className="text-sm text-slate-400 leading-relaxed">{desc}</p>
+              <ArrowRight className="absolute bottom-6 right-6 w-4 h-4 text-slate-600 group-hover:text-[#fbbf24] group-hover:translate-x-1 transition-all" />
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* Why MOJADOO */}
+      <section className="py-24 bg-white/[0.02] border-y border-white/5">
+        <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
+          <div>
+            <Badge className="bg-[#fbbf24]/10 text-[#fbbf24] border-[#fbbf24]/20 mb-4">Why MOJADOO</Badge>
+            <h2 className="text-4xl font-bold mb-6">Built on Real-World IT Experience</h2>
+            <p className="text-slate-400 leading-relaxed mb-8">
+              Over a decade managing BPO infrastructure, call center systems, cloud servers, and enterprise networks
+              across the Philippines. Not just a vendor — a technical partner who has done the work.
+            </p>
+            <ul className="space-y-4">
+              {[
+                "10+ years as IT Manager & System Administrator",
+                "Hands-on with AWS, DigitalOcean, Linux, pfSense, Asterisk",
+                "Full-stack: from server rack to mobile app",
+                "Cybersecurity-first approach on every project",
+                "Direct communication — no outsourcing your project",
+              ].map((item) => (
+                <li key={item} className="flex items-start gap-3 text-sm text-slate-300">
+                  <CheckCircle className="w-5 h-5 text-[#fbbf24] shrink-0 mt-0.5" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="grid grid-cols-2 gap-4">
+            {[
+              { icon: Cpu, title: "Infrastructure", desc: "Linux, Windows Server, LAN/WAN, DNS, Firewall" },
+              { icon: Shield, title: "Security", desc: "pfSense, IPFire, OPNsense, OpenWRT, VOIP" },
+              { icon: Code2, title: "Development", desc: "PHP, JS, Python, React, Next.js, MySQL" },
+              { icon: Globe, title: "Cloud", desc: "AWS, DigitalOcean, OVH, Google Cloud, Git" },
+            ].map(({ icon: Icon, title, desc }) => (
+              <div key={title} className="bg-white/[0.04] border border-white/10 rounded-xl p-5">
+                <Icon className="w-6 h-6 text-[#fbbf24] mb-3" />
+                <p className="font-semibold text-sm mb-1">{title}</p>
+                <p className="text-xs text-slate-500">{desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Portfolio teaser */}
+      <section className="py-24 max-w-7xl mx-auto px-6 text-center">
+        <Badge className="bg-[#fbbf24]/10 text-[#fbbf24] border-[#fbbf24]/20 mb-4">Portfolio</Badge>
+        <h2 className="text-4xl font-bold mb-4">Real Projects. Real Results.</h2>
+        <p className="text-slate-400 max-w-xl mx-auto mb-8">
+          From fintech platforms to e-commerce and delivery apps — see the work in action.
+        </p>
+        <Button size="lg" className="bg-[#fbbf24] hover:bg-yellow-400 text-[#030d1a] font-bold px-10" asChild>
+          <Link href="/portfolio">View All Projects <ArrowRight className="ml-2 w-4 h-4" /></Link>
+        </Button>
+      </section>
+
+      {/* CTA */}
+      <section className="relative overflow-hidden py-24 bg-gradient-to-br from-[#051936] to-[#0a2a5c]">
+        <div className="absolute inset-0 opacity-[0.06]" style={{ backgroundImage: "linear-gradient(rgba(255,255,255,1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,1) 1px, transparent 1px)", backgroundSize: "40px 40px" }} />
+        <div className="relative max-w-3xl mx-auto px-6 text-center">
+          <h2 className="text-4xl md:text-5xl font-extrabold mb-6">Ready to Build Something?</h2>
+          <p className="text-slate-300 text-lg mb-8">
+            Let's talk about your project. Fast response, honest pricing, real expertise.
+          </p>
+          <div className="flex flex-wrap gap-4 justify-center">
+            <Button size="lg" className="bg-[#fbbf24] hover:bg-yellow-400 text-[#030d1a] font-bold px-10" asChild>
+              <Link href="/contact">Get In Touch <ArrowRight className="ml-2 w-4 h-4" /></Link>
+            </Button>
+            <Button size="lg" variant="outline" className="border-white/20 text-white hover:bg-white/10 bg-transparent px-10" asChild>
+              <Link href="/cv">View My CV</Link>
             </Button>
           </div>
         </div>
