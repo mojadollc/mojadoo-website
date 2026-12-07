@@ -1,10 +1,13 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useState, useRef } from "react"
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
 import { Badge } from "@/components/ui/badge"
-import { Activity, Globe, Server, RefreshCw, Clock, Wifi } from "lucide-react"
+import { Activity, Server, RefreshCw, Clock, Wifi, Lock, Eye, EyeOff } from "lucide-react"
+
+const STATUS_PIN = "mojadoo2025"
+const SESSION_KEY = "status_unlocked"
 
 const services = [
   // Mojadoo
@@ -73,7 +76,70 @@ async function checkUrl(url: string): Promise<{ status: StatusType; latency: num
   }
 }
 
-export default function StatusPage() {
+function PinGate({ onUnlock }: { onUnlock: () => void }) {
+  const [pin, setPin] = useState("")
+  const [error, setError] = useState(false)
+  const [show, setShow] = useState(false)
+  const inputRef = useRef<HTMLInputElement>(null)
+
+  useEffect(() => { inputRef.current?.focus() }, [])
+
+  const submit = () => {
+    if (pin === STATUS_PIN) {
+      sessionStorage.setItem(SESSION_KEY, "1")
+      onUnlock()
+    } else {
+      setError(true)
+      setPin("")
+      setTimeout(() => setError(false), 1500)
+    }
+  }
+
+  return (
+    <div className="min-h-screen bg-[#030d1a] flex items-center justify-center px-4">
+      <div className="w-full max-w-sm">
+        <div className="bg-white/[0.04] border border-white/10 rounded-2xl p-8 text-center">
+          <div className="w-14 h-14 rounded-2xl bg-[#fbbf24]/10 flex items-center justify-center mx-auto mb-6">
+            <Lock className="w-7 h-7 text-[#fbbf24]" />
+          </div>
+          <h1 className="text-xl font-bold text-white mb-1">Status Dashboard</h1>
+          <p className="text-sm text-slate-500 mb-8">Enter PIN to access</p>
+
+          <div className="relative mb-4">
+            <input
+              ref={inputRef}
+              type={show ? "text" : "password"}
+              value={pin}
+              onChange={(e) => setPin(e.target.value)}
+              onKeyDown={(e) => e.key === "Enter" && submit()}
+              placeholder="Enter PIN"
+              className={`w-full bg-white/5 border rounded-xl px-4 py-3 text-white text-center text-lg tracking-widest outline-none transition-all ${
+                error ? "border-red-500 animate-pulse" : "border-white/10 focus:border-[#fbbf24]/50"
+              }`}
+            />
+            <button
+              onClick={() => setShow(!show)}
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-white transition"
+            >
+              {show ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+            </button>
+          </div>
+
+          {error && <p className="text-red-400 text-xs mb-4">Incorrect PIN. Try again.</p>}
+
+          <button
+            onClick={submit}
+            className="w-full bg-[#fbbf24] hover:bg-yellow-400 text-[#030d1a] font-bold py-3 rounded-xl transition"
+          >
+            Unlock
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function Dashboard() {
   const [statuses, setStatuses] = useState<Record<string, ServiceStatus>>({})
   const [lastRefresh, setLastRefresh] = useState<Date | null>(null)
   const [refreshing, setRefreshing] = useState(false)
@@ -219,6 +285,17 @@ export default function StatusPage() {
       <Footer />
     </div>
   )
+}
+
+export default function StatusPage() {
+  const [unlocked, setUnlocked] = useState(false)
+
+  useEffect(() => {
+    if (sessionStorage.getItem(SESSION_KEY) === "1") setUnlocked(true)
+  }, [])
+
+  if (!unlocked) return <PinGate onUnlock={() => setUnlocked(true)} />
+  return <Dashboard />
 }
 
 function StatusDot({ status }: { status: StatusType }) {
