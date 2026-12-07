@@ -6,7 +6,7 @@ import { Footer } from "@/components/footer"
 import { Badge } from "@/components/ui/badge"
 import { Activity, Server, RefreshCw, Clock, Wifi, Lock, Eye, EyeOff } from "lucide-react"
 
-const STATUS_PIN = "mojadoo2025"
+const STATUS_PIN = "M0jad0@888!"
 const SESSION_KEY = "status_unlocked"
 
 const services = [
