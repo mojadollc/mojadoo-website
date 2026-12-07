@@ -5,7 +5,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
-import { Menu, Shield, Server, Globe, LinkIcon, Users, BookOpen, FileText, Briefcase, X, DollarSign, Network } from "lucide-react"
+import { Menu, Shield, Server, Globe, LinkIcon, Users, BookOpen, FileText, Briefcase, X, DollarSign, Network, Activity } from "lucide-react"
 
 const navItems = [
   { href: "/cybersecurity", label: "Cybersecurity", icon: Shield },
@@ -16,6 +16,7 @@ const navItems = [
   { href: "/links", label: "Links", icon: LinkIcon },
   { href: "/pricing", label: "Pricing", icon: DollarSign },
   { href: "/ecosystem", label: "Ecosystem", icon: Network },
+  { href: "/status", label: "Status", icon: Activity },
   { href: "/cv", label: "CV", icon: FileText },
 ]
 
